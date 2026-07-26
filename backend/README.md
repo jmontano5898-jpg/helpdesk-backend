@@ -26,3 +26,6 @@ CREATE TABLE tickets (
   estado VARCHAR(20) DEFAULT 'Abierto',
   fecha_creacion TIMESTAMP DEFAULT NOW()
 );
+## API REST
+
+La API permite crear, consultar, actualizar y eliminar tickets mediante los métodos GET, POST, PUT y DELETE.
