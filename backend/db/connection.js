@@ -7,14 +7,19 @@ const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
-pool.connect((err, client, release) => {
-  if (err) {
-    return console.error("❌ Error conectando a la BD:", err);
+pool.connect((error, client, release) => {
+  if (error) {
+    console.error("Error al conectar con PostgreSQL:", error.message);
+    return;
   }
 
-  console.log("✅ Conectado a PostgreSQL correctamente");
+  console.log("Conectado a PostgreSQL correctamente");
   release();
 });
 
